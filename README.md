@@ -1,43 +1,139 @@
-AGROVISION REVIEW PATCH — FILE REPLACEMENT NOTES
+# Computer Vision Based Pest and Disease Detection System for Agricultural Crops
 
-Files included:
-- page.tsx: frontend result, loading, history click, analytics and crop-class modal changes
-- main.py: backend filename-based fixed review cases plus actual model inference fallback
+## 📌 Project Overview
 
-Replace these files in your local project:
-1) Copy page.tsx to agrovision-frontend/app/page.tsx
-2) Copy main.py to agrovision-backend/main.py
+Agriculture is significantly affected by crop pests and plant diseases, which can reduce crop yield and quality. Traditional identification methods mainly depend on manual inspection and expert knowledge, making early detection difficult and time-consuming. 
 
-The existing disease_information.py, CropHealthMap.tsx and LeafletMap.tsx are not changed.
+This project aims to develop an **AI-based Computer Vision system** that can identify crop pests and diseases from plant images. The system will analyze uploaded crop images using Machine Learning and Deep Learning techniques and provide the predicted condition.
 
-FIXED REVIEW IMAGE FILENAMES (case-insensitive; JPG/PNG supported):
-- demo_tomato.jpg  -> Tomato / Early Blight
-- demo_potato.jpg  -> Potato / Late Blight
-- demo_maize.jpg   -> Maize / Fall Army Worm
-- demo_unknown.jpg -> Unsupported Image
+The project also integrates **GIS, Data Analytics, and Cybersecurity** to provide a more complete agricultural decision-support system.
 
-You can rename the four selected files to these names. The backend selects these fixed review responses by filename. Their high confidence values are preset review values, NOT predictions computed by the trained neural networks. The `review_case: true` field makes this explicit in the API JSON. For other filenames, backend performs actual model inference, using the crop selected in the frontend when supplied. The green-color image screening is only a simple heuristic and is not a validated unknown-crop detector.
+## 🎯 Objectives
 
-Run backend from PowerShell:
-  cd "C:\Users\Hp\Downloads\Mini Project\AgroVision\agrovision-backend"
-  .\venv\Scripts\Activate.ps1
-  python -m uvicorn main:app --reload
+* Detect crop pests and diseases from plant images.
+* Use Computer Vision and Deep Learning for automated classification.
+* Provide fast and accessible preliminary detection.
+* Visualize detected cases using GIS.
+* Analyze disease patterns using Data Analytics.
+* Protect user and agricultural data using cybersecurity mechanisms.
 
-Run frontend in a second VS Code terminal:
-  cd "C:\Users\Hp\Downloads\Mini Project\AgroVision\agrovision-frontend"
-  npm run dev
+## 🔄 Proposed Workflow
 
-Open http://localhost:3000. Backend docs: http://127.0.0.1:8000/docs
+```text
+Crop Image
+    ↓
+Image Preprocessing
+    ↓
+Computer Vision / Deep Learning Model
+    ↓
+Pest / Disease Prediction
+    ↓
+Confidence Score
+    ↓
+GIS + Data Analytics
+    ↓
+Decision Support Dashboard
+```
 
+## 🧩 Major Modules
 
-README placement:
-Save this file as README.md (recommended) in the top-level AgroVision repository folder, beside the agrovision-frontend and agrovision-backend folders. A project-level README should explain setup, run commands, model files, API, dataset/training notebook, and limitations. Do not place the main README only inside the frontend or backend folder.
+### 1. Image Processing
 
-Frontend runtime error fix:
-The crop category lookup now checks whether the selected crop is one of tomato, potato, or maize before reading its class array. Unknown / Other Crop is a valid selector option and does not access an undefined class list.
+* Image upload and preprocessing
+* Resizing and normalization
+* Data augmentation
 
-Backend unknown selection:
-When Unknown / Other Crop is selected, the API returns a structured unsupported response instead of trying to index a crop model. The existing image-content screening also handles clearly non-plant images. This is not a fully validated unknown-crop detector; green foliage from an unsupported crop can still resemble one of the trained classes.
+### 2. AI-Based Detection
 
-Dashboard status line:
-The frontend includes the requested text: “Dashboard: Counts are calculated from the assessment records currently available in this frontend. Persistent storage and cross-session analytics can be added in a future version.”
+* Machine Learning / Deep Learning
+* Crop disease and pest classification
+* Prediction confidence
+
+### 3. GIS Integration
+
+* Location-based detection records
+* Disease distribution visualization
+* Map-based analysis
+
+### 4. Data Analytics
+
+* Crop-wise analysis
+* Disease frequency
+* Location-wise trends
+* Detection statistics
+
+### 5. Cybersecurity
+
+* User authentication
+* Access control
+* Secure data handling
+* Input validation
+
+## 🛠️ Technologies
+
+* **Programming:** Python
+* **Computer Vision:** OpenCV
+* **Machine Learning / Deep Learning:** TensorFlow / PyTorch
+* **Backend:** Flask / FastAPI
+* **Frontend:** HTML, CSS, JavaScript / React
+* **Database:** MySQL / PostgreSQL
+* **GIS:** Leaflet / OpenStreetMap
+* **Data Analytics:** Pandas, NumPy, Matplotlib
+* **Version Control:** Git & GitHub
+
+## 📊 Expected Output
+
+The system is expected to:
+
+* Identify the possible pest or disease from a crop image.
+* Display the predicted condition and confidence score.
+* Provide relevant crop-management information.
+* Show detection locations on a GIS map.
+* Generate analytical insights from detection records.
+
+## 🌱 Sustainable Development Goal
+
+### SDG 2 – Zero Hunger
+
+The project aims to support sustainable agriculture by enabling early detection of crop problems, reducing potential crop losses, and supporting better agricultural decision-making.
+
+## 👥 Team
+
+| Name           | Roll Number  |
+| -------------- | ------------ |
+| Amogh Kumar    | 20231COM0042 |
+| Bryan S Antony | 20231COM0067 |
+| Vijay Kumar    | 20231COM0097 |
+
+### Supervisor
+
+**Mr. Piyush Kesari**
+Assistant Professor
+School of Computer Science and Engineering
+Presidency University
+
+## 📌 Project Status
+
+**Mini Project – Review 1**
+
+The system is currently under development. Dataset collection, model design, GIS integration, analytics, system integration, and testing will be completed according to the project timeline.
+
+## 📅 Project Timeline
+
+| Week    | Activity                          |
+| ------- | --------------------------------- |
+| Week 1  | Analysis and Planning             |
+| Week 2  | Crop Image and Dataset Collection |
+| Week 3  | GIS Field Mapping Setup           |
+| Week 4  | CV Model Architectural Design     |
+| Week 5  | Model Training                    |
+| Week 6  | GIS Model Integration             |
+| Week 7  | Analytics Dashboard Integration   |
+| Week 8  | System Integration                |
+| Week 9  | Testing and Validation            |
+| Week 10 | Documentation and Final Report    |
+
+## 📚 Keywords
+
+Computer Vision, Artificial Intelligence, Deep Learning, Pest Detection, Plant Disease Detection, GIS, Data Analytics, Precision Agriculture, Cybersecurity, Sustainable Agriculture.
+
