@@ -1,0 +1,25 @@
+# Python virtual environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Next.js
+node_modules/
+.next/
+out/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dataset folders
+datasets/
+dataset/
+data/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
